@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MCA Notes - a simple frontend portal for organizing PDF study materials.">
+  <title>MCA Notes | Study Materials</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span>MCA <b>NOTES</b><small>Study smarter. Learn better.</small></span></a>
+    <nav><a href="#library">Library</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR DIGITAL STUDY SPACE</p>
+        <h1>Everything you need<br>for your <span>MCA journey.</span></h1>
+        <p class="hero-text">Organize semester-wise notes, find learning materials, and keep your PDF resources in one place.</p>
+        <a class="primary-btn" href="#library">Explore notes <span>→</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="book-icon">▤</div>
+        <p class="card-label">STUDY RESOURCE</p>
+        <h3>Learn at your pace.</h3>
+        <p>One simple place for your academic PDFs.</p>
+        <div class="card-line"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Library summary">
+      <div><strong id="totalCount">0</strong><span>PDF notes</span></div>
+      <div><strong>6</strong><span>Semesters</span></div>
+      <div><strong>24/7</strong><span>Access on this device</span></div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Explore study materials</h2></div>
+        <input id="searchInput" class="search" type="search" placeholder="Search notes or subject..." aria-label="Search notes">
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-semester="All">All semesters</button>
+        <button class="filter" data-semester="1">Semester 1</button>
+        <button class="filter" data-semester="2">Semester 2</button>
+        <button class="filter" data-semester="3">Semester 3</button>
+        <button class="filter" data-semester="4">Semester 4</button>
+        <button class="filter" data-semester="5">Semester 5</button>
+        <button class="filter" data-semester="6">Semester 6</button>
+      </div>
+      <div id="notesGrid" class="notes-grid">
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO 1</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%201.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO 4</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%204.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO CPU Design</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%20cpu%20dsn.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO Notes (1)</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/co%20notes%20(1).pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO Notes</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/co%20notes.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO RTL</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%20RTL.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO Unit 1,2,3,4 Notes</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%20unit%201,2,3,4%20notes.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO Unit 1</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO%20Unit1.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>CO</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/CO.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>COA Important Questions</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/COA%20impartant%20questions.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>COA Questions</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Coa%20questions%20.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>COA Units 2,3,4</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/coa%20units-%202,3,4.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Computer Organization Class Notes</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Computer%20Organization%20class%20notes_251129_094706.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Computer Organization Notes</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Computer%20Organization%20Notes.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 1</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Unit%201.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 2</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Unit%202.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 3</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Unit%203.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 4</h3><p>Semester 1</p><div class="note-actions"><a href="notes1/Unit%204.pdf" target="_blank" download>View / Download</a></div></div></article>
+      </div>
+      <div id="emptyState" class="empty-state">No PDF notes found.</div>
+    </section>
+
+    <section class="about" id="about"><p class="eyebrow">ABOUT MCA NOTES</p><h2>Made for focused learning.</h2><p>MCA Notes is a simple academic resource portal concept for collecting and browsing PDF study materials by semester.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> MCA NOTES</span><span>Learn · Practice · Grow</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
