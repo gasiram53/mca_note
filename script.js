@@ -1,33 +1,84 @@
-let activeSemester = "All";
+let activeFilter = "All";
+let activePaperSemester = "All";
 
 const grid = document.getElementById("notesGrid");
 const emptyState = document.getElementById("emptyState");
 const totalCount = document.getElementById("totalCount");
 const searchInput = document.getElementById("searchInput");
 
+const urlParams = new URLSearchParams(window.location.search);
+const initialSubject = urlParams.get("subject");
+const initialSearch = urlParams.get("search");
+
+if (initialSubject) {
+  activeFilter = initialSubject;
+  const subjectButton = document.querySelector(`[data-filter="${initialSubject}"]`);
+  if (subjectButton) {
+    document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === subjectButton));
+  }
+}
+
+if (initialSearch && searchInput) {
+  searchInput.value = initialSearch;
+}
+
 function renderNotes() {
   const query = searchInput.value.trim().toLowerCase();
   let visibleCount = 0;
 
   grid.querySelectorAll(".note-card").forEach(card => {
-    const matchesSemester = activeSemester === "All" || card.dataset.semester === activeSemester;
+    const link = card.querySelector("a");
+    const subject = link ? link.getAttribute("href").split("/")[0] : "";
+    const matchesFilter =
+      activeFilter === "All" ||
+      (activeFilter === "papers" && card.dataset.category === "papers") ||
+      subject === activeFilter;
+    const matchesPaperSemester =
+      activeFilter !== "papers" ||
+      activePaperSemester === "All" ||
+      card.dataset.semester === activePaperSemester;
     const matchesSearch = card.textContent.toLowerCase().includes(query);
-    const visible = matchesSemester && matchesSearch;
+    const visible = matchesFilter && matchesPaperSemester && matchesSearch;
     card.style.display = visible ? "flex" : "none";
     if (visible) visibleCount++;
   });
 
-  totalCount.textContent = grid.querySelectorAll(".note-card").length;
-  emptyState.style.display = visibleCount ? "none" : "block";
+  if (totalCount) {
+    totalCount.textContent = grid.querySelectorAll(".note-card").length;
+  }
+  if (emptyState) {
+    emptyState.style.display = visibleCount ? "none" : "block";
+  }
 }
 
-document.getElementById("filters").addEventListener("click", event => {
-  const button = event.target.closest("button[data-semester]");
+const filters = document.getElementById("filters");
+const paperFilters = document.getElementById("paperFilters");
+
+if (filters) filters.addEventListener("click", event => {
+  const button = event.target.closest("button[data-filter]");
   if (!button) return;
-  activeSemester = button.dataset.semester;
+  activeFilter = button.dataset.filter;
+  activePaperSemester = "All";
+  if (paperFilters) {
+    paperFilters.hidden = activeFilter !== "papers";
+    document.querySelectorAll("#paperFilters .filter").forEach(item =>
+      item.classList.toggle("active", item.dataset.paperSemester === "All")
+    );
+  }
   document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
   renderNotes();
 });
-searchInput.addEventListener("input", renderNotes);
-document.getElementById("year").textContent = new Date().getFullYear();
+
+if (paperFilters) paperFilters.addEventListener("click", event => {
+  const button = event.target.closest("button[data-paper-semester]");
+  if (!button) return;
+  activePaperSemester = button.dataset.paperSemester;
+  document.querySelectorAll("#paperFilters .filter").forEach(item =>
+    item.classList.toggle("active", item === button)
+  );
+  renderNotes();
+});
+if (searchInput) searchInput.addEventListener("input", renderNotes);
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 renderNotes();
