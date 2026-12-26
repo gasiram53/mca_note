@@ -3818,6 +3818,67 @@ footer {
   margin-bottom: 0;
 }
 
+.adda-batch-photo-section {
+  width: min(100%, 1240px);
+  margin-right: auto;
+  margin-left: auto;
+  padding: 0 24px 82px;
+}
+
+.adda-batch-photo-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 26px;
+}
+
+.adda-batch-photo-heading h2 {
+  margin: 0;
+  color: #171d36;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(31px, 4vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -1.8px;
+}
+
+.adda-batch-photo-heading > p {
+  max-width: 400px;
+  margin: 0;
+  color: #68748b;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.adda-batch-photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dde3ed;
+  border-radius: 24px;
+  background: #f7f8fb;
+  box-shadow: 0 22px 55px rgba(23, 29, 54, 0.12);
+}
+
+.adda-batch-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.adda-batch-photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: #667189;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
 .adda-resources {
   padding-top: 74px;
   padding-bottom: 82px;
@@ -4131,6 +4192,20 @@ footer {
     padding-bottom: 62px;
   }
 
+  .adda-batch-photo-section {
+    padding: 0 24px 62px;
+  }
+
+  .adda-batch-photo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .adda-batch-photo-heading > p {
+    max-width: 450px;
+  }
+
   .adda-about-intro-copy {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -4236,6 +4311,26 @@ footer {
   .adda-about-intro {
     padding-top: 58px;
     padding-bottom: 52px;
+  }
+
+  .adda-batch-photo-section {
+    padding: 0 20px 52px;
+  }
+
+  .adda-batch-photo-heading h2 {
+    font-size: 30px;
+    letter-spacing: -1.2px;
+  }
+
+  .adda-batch-photo {
+    border-radius: 17px;
+  }
+
+  .adda-batch-photo figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
   }
 
   .adda-about-intro h2,
