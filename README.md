@@ -1,25 +1,28 @@
-# MCA NOTES — Frontend Project
+# MCA ADDA
 
-A responsive, frontend-only MCA study materials portal. Students can add PDF notes, browse by semester, search titles, view/download PDFs, and remove items.
+A responsive, static study-resource website for the MCA Batch 2025–2027.
 
-## Run the project
-1. Extract the ZIP file.
-2. Open `index.html` in a modern browser (Chrome or Edge recommended).
-3. Use **Upload PDF** to add a PDF note and select its semester.
+## Run the site
 
-You can also open the folder in VS Code and use the Live Server extension.
+Open `index.html` in a modern browser, or open the project folder in VS Code and use the Live Server extension.
 
-## Technologies
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser Local Storage (note metadata)
-- IndexedDB (PDF file data)
+## Features
 
-## Important limitation
-This is a frontend-only demonstration. Uploaded PDFs are stored in the current browser on the current device. They are not uploaded to a server and are not shared with other students. For a multi-user college portal, connect a backend such as Python Flask and a database such as MySQL, with server-side file validation and authentication.
+- Browse the semester and subject directory.
+- Search and filter the PDF library, including question papers by semester.
+- Open or download the PDF files included in the project.
+- Read about MCA ADDA and use the Contact page to reach the batch by email or Instagram.
+- Use the responsive layouts on desktop and mobile.
+
+## Current limitations
+
+This is a frontend-only site. It does not upload or share files between users, and it has no backend or authentication. The Login form is a UI demo only; it does not sign users in or store credentials. PDF resources are files in the project and are added to the library by updating `library.html`.
 
 ## Main files
-- `index.html` — page structure
-- `style.css` — responsive design and styling
-- `script.js` — PDF upload, storage, search, semester filters, and download
+
+- `index.html` — home page and subject directory
+- `library.html` — PDF listings and filters
+- `about.html` — about MCA ADDA
+- `contact.html` — email and Instagram contact details
+- `style.css` — shared responsive styles
+- `script.js` — library search and filter behavior

@@ -5,16 +5,25 @@ const grid = document.getElementById("notesGrid");
 const emptyState = document.getElementById("emptyState");
 const totalCount = document.getElementById("totalCount");
 const searchInput = document.getElementById("searchInput");
+const filters = document.getElementById("filters");
+const paperFilters = document.getElementById("paperFilters");
 
 const urlParams = new URLSearchParams(window.location.search);
 const initialSubject = urlParams.get("subject");
 const initialSearch = urlParams.get("search");
 
-if (initialSubject) {
-  activeFilter = initialSubject;
-  const subjectButton = document.querySelector(`[data-filter="${initialSubject}"]`);
+if (initialSubject && filters) {
+  const subjectButton = Array.from(filters.querySelectorAll("button[data-filter]"))
+    .find(button => button.dataset.filter === initialSubject);
   if (subjectButton) {
-    document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === subjectButton));
+    activeFilter = subjectButton.dataset.filter;
+    filters.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === subjectButton));
+    if (paperFilters) {
+      paperFilters.hidden = activeFilter !== "papers";
+      paperFilters.querySelectorAll(".filter").forEach(item =>
+        item.classList.toggle("active", item.dataset.paperSemester === "All")
+      );
+    }
   }
 }
 
@@ -28,7 +37,7 @@ function renderNotes() {
 
   grid.querySelectorAll(".note-card").forEach(card => {
     const link = card.querySelector("a");
-    const subject = link ? link.getAttribute("href").split("/")[0] : "";
+    const subject = card.dataset.subject || (link ? link.getAttribute("href").split("/")[0] : "");
     const matchesFilter =
       activeFilter === "All" ||
       (activeFilter === "papers" && card.dataset.category === "papers") ||
@@ -50,9 +59,6 @@ function renderNotes() {
     emptyState.style.display = visibleCount ? "none" : "block";
   }
 }
-
-const filters = document.getElementById("filters");
-const paperFilters = document.getElementById("paperFilters");
 
 if (filters) filters.addEventListener("click", event => {
   const button = event.target.closest("button[data-filter]");

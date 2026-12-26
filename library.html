@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MCA Notes - a simple frontend portal for organizing PDF study materials.">
-  <title>Library | MCA Notes</title>
+  <meta name="description" content="Browse subject-wise notes and PDFs shared for the MCA Batch 2025–2027 on MCA ADDA.">
+  <title>Notes &amp; PDFs | MCA ADDA</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MCA <b>NOTES</b><small>Study smarter. Learn better.</small></span></a>
-    <nav><a href="index.html">Home</a><a class="active" href="library.html" aria-current="page">Library</a><a href="about.html">About</a></nav>
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MCA <b>ADDA</b><small>MCA Batch 2025–2027</small></span></a>
+    <nav><a href="index.html">Home</a><a class="active" href="library.html" aria-current="page">Library</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   </header>
 
   <main>
@@ -21,12 +21,49 @@
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="All">All subjects</button>
-        <button class="filter" data-filter="coa">Computer Organization &amp; Architecture</button>
-        <button class="filter" data-filter="dsa">Data Structures &amp; Algorithms</button>
-        <button class="filter" data-filter="os">Operating Systems</button>
-        <button class="filter" data-filter="psqt">Probability, Statistics &amp; Queuing Theory</button>
-        <button class="filter" data-filter="java">Java Programming</button>
-        <button class="filter" data-filter="papers">Question Papers</button>
+        <div class="filter-semester-group" role="group" aria-label="Semester 1 subjects">
+          <h3>Semester 1</h3>
+          <div class="filter-options">
+            <button class="filter" data-filter="coa">Computer Organization &amp; Architecture</button>
+            <button class="filter" data-filter="dsa">Data Structures &amp; Algorithms</button>
+            <button class="filter" data-filter="os">Operating Systems</button>
+            <button class="filter" data-filter="psqt">Probability, Statistics &amp; Queuing Theory</button>
+            <button class="filter" data-filter="java">Java Programming</button>
+          </div>
+        </div>
+        <div class="filter-semester-group" role="group" aria-label="Semester 2 subjects">
+          <h3>Semester 2</h3>
+          <div class="filter-options">
+            <button class="filter" data-filter="flat">Formal Languages &amp; Automata Theory</button>
+            <button class="filter" data-filter="ai">Artificial Intelligence</button>
+            <button class="filter" data-filter="cn">Computer Networks</button>
+            <button class="filter" data-filter="python">Python Programming</button>
+            <button class="filter" data-filter="dbms">Database Management Systems</button>
+          </div>
+        </div>
+        <div class="filter-semester-group" role="group" aria-label="Semester 3 subjects">
+          <h3>Semester 3</h3>
+          <div class="filter-options">
+            <button class="filter" data-filter="software-engineering">Software Engineering</button>
+            <button class="filter" data-filter="dmdw">Data Mining &amp; Data Warehousing</button>
+            <button class="filter" data-filter="nsc">Network Security &amp; Cryptography</button>
+            <button class="filter" data-filter="cloud">Cloud Computing</button>
+            <button class="filter" data-filter="webtech">Web Technology</button>
+          </div>
+        </div>
+        <div class="filter-semester-group" role="group" aria-label="Semester 4 subjects">
+          <h3>Semester 4</h3>
+          <div class="filter-options">
+            <button class="filter" data-filter="machine-learning">Machine Learning</button>
+            <button class="filter" data-filter="data-science">Data Science</button>
+          </div>
+        </div>
+        <div class="filter-semester-group" role="group" aria-label="Other library filters">
+          <h3>Other</h3>
+          <div class="filter-options">
+            <button class="filter" data-filter="papers">Question Papers</button>
+          </div>
+        </div>
       </div>
       <div class="filters paper-filters" id="paperFilters" aria-label="Question paper semester filters" hidden>
         <button class="filter active" data-paper-semester="All">All semesters</button>
@@ -158,11 +195,13 @@
         <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 1 OS</h3><p class="subject-name">Operating Systems - Semester 1</p><div class="note-actions"><a href="os/Unit-1%20OS.pdf" target="_blank" download>View / Download</a></div></div></article>
         <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 2 OS</h3><p class="subject-name">Operating Systems - Semester 1</p><div class="note-actions"><a href="os/Unit-2%20OS.pdf" target="_blank" download>View / Download</a></div></div></article>
         <article class="note-card" data-semester="1"><div class="pdf-icon">PDF</div><div class="note-info"><h3>Unit 3 OS</h3><p class="subject-name">Operating Systems - Semester 1</p><div class="note-actions"><a href="os/unit3.%20os.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-subject="ai" data-semester="2"><div class="pdf-icon">PDF</div><div class="note-info"><h3>AI Notes Summary</h3><p class="subject-name">Artificial Intelligence - Semester 2</p><div class="note-actions"><a href="MCA%20NOTES/MCA_AI_Notes_Summary.pdf" target="_blank" download>View / Download</a></div></div></article>
+        <article class="note-card" data-subject="dbms" data-semester="2"><div class="pdf-icon">PDF</div><div class="note-info"><h3>SQL Handwritten Notes</h3><p class="subject-name">Database Management Systems - Semester 2</p><div class="note-actions"><a href="MCA%20NOTES/SQL_handwritten_note.pdf" target="_blank" download>View / Download</a></div></div></article>
       </div>
-      <div id="emptyState" class="empty-state">No PDF notes found.</div>
+      <div id="emptyState" class="empty-state">No PDFs found yet. Check back soon.</div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> MCA NOTES</span><span>Learn - Practice - Grow</span></footer>
+  <footer><span>© <span id="year"></span> MCA ADDA · Batch 2025–2027</span><span>Learn · Share · Grow</span></footer>
   <script src="script.js"></script>
 </body>
 </html>
