@@ -598,6 +598,10 @@ select:focus {
   font-size: 13px;
 }
 
+.notes-login-fields select {
+  background: #fff;
+}
+
 .file-label input {
   padding: 9px;
 }
@@ -4812,6 +4816,160 @@ footer {
   box-shadow: 0 6px 18px rgba(16, 36, 61, 0.06);
 }
 
+.notes-login {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(300px, 1.15fr);
+  gap: 36px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 34px 36px;
+  overflow: hidden;
+  border: 1px solid rgba(97, 225, 229, 0.18);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(97, 225, 229, 0.22), transparent 210px),
+    linear-gradient(125deg, #10243d 0%, #174c78 58%, #11899a 100%);
+  color: #fff;
+  box-shadow: 0 18px 46px rgba(16, 36, 61, 0.19);
+  isolation: isolate;
+}
+
+.notes-login::before,
+.notes-login::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.notes-login::before {
+  width: 240px;
+  height: 240px;
+  top: -175px;
+  left: 32%;
+  border: 1px solid rgba(97, 225, 229, 0.2);
+  box-shadow:
+    0 0 0 34px rgba(97, 225, 229, 0.035),
+    0 0 0 68px rgba(97, 225, 229, 0.025);
+}
+
+.notes-login::after {
+  width: 170px;
+  height: 170px;
+  right: -90px;
+  bottom: -110px;
+  background: rgba(97, 225, 229, 0.13);
+}
+
+.notes-login[hidden],
+.filters[hidden],
+.notes-grid[hidden],
+.empty-state[hidden],
+.filter-semester-group[hidden] {
+  display: none;
+}
+
+.notes-login-copy h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+.notes-login-copy p:last-child {
+  margin: 0;
+  max-width: 430px;
+  color: rgba(235, 247, 255, 0.76);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.notes-login-fields {
+  display: grid;
+  gap: 9px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 12px 30px rgba(6, 20, 39, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.notes-login-fields label {
+  color: rgba(244, 251, 255, 0.9);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+}
+
+.notes-login-fields input,
+.notes-login-fields select {
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+  padding: 0 14px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--navy);
+  font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.notes-login-fields input::placeholder {
+  color: #8595a8;
+}
+
+.notes-login-fields input:focus,
+.notes-login-fields select:focus {
+  border-color: #61e1e5;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(97, 225, 229, 0.22);
+}
+
+.notes-login-fields button {
+  height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #61e1e5, #16b8c8);
+  color: #10243d;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(11, 108, 125, 0.24);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.notes-login-fields button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(11, 108, 125, 0.32);
+}
+
+.notes-login-fields button:focus-visible {
+  outline: 3px solid rgba(97, 225, 229, 0.38);
+  outline-offset: 3px;
+}
+
+.notes-login .login-message {
+  color: rgba(244, 251, 255, 0.86);
+}
+
+.notes-login .login-message.error {
+  color: #ffd2d2;
+}
+
+.notes-login .login-message.success {
+  color: #baf8dc;
+}
+
 #filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5001,6 +5159,17 @@ footer {
 
   #library .search {
     width: 100%;
+  }
+
+  .notes-login {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+
+  .notes-login-fields {
+    padding: 20px;
   }
 
   #filters {
