@@ -6226,3 +6226,200 @@ footer {
     min-height: 180px;
   }
 }
+
+/* Home page visual polish */
+.premium-home {
+  scroll-behavior: smooth;
+}
+
+.premium-home ::selection {
+  background: rgba(91, 203, 209, 0.24);
+  color: #11152d;
+}
+
+.premium-home .premium-header {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.premium-home .premium-hero {
+  background:
+    radial-gradient(circle at 86% 46%, rgba(87, 216, 223, 0.2), transparent 25rem),
+    radial-gradient(circle at 5% 110%, rgba(125, 115, 206, 0.18), transparent 24rem),
+    linear-gradient(125deg, #0e132a 0%, #182248 48%, #263f73 76%, #1d6978 100%);
+}
+
+.premium-home .hero-main h1 {
+  letter-spacing: -0.065em;
+}
+
+.premium-home .hero-search-panel {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 24px 56px rgba(5, 12, 42, 0.32),
+    inset 0 1px 0 #fff;
+}
+
+.premium-home .hero-search-panel button {
+  min-width: 118px;
+  box-shadow: 0 10px 24px rgba(70, 75, 150, 0.22);
+}
+
+.premium-home .hero-search-panel button:hover {
+  box-shadow: 0 14px 28px rgba(70, 75, 150, 0.3);
+}
+
+.premium-home .hero-primary,
+.premium-home .hero-secondary {
+  box-shadow: 0 10px 24px rgba(5, 12, 42, 0.12);
+}
+
+.premium-home .resource-window {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+  box-shadow:
+    0 34px 76px rgba(5, 12, 42, 0.42),
+    inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.premium-home .floating-resource {
+  border-color: rgba(255,255,255,.14);
+  background: rgba(255,255,255,.11);
+  box-shadow: 0 18px 38px rgba(5,12,42,.26);
+  backdrop-filter: blur(14px);
+}
+
+.premium-home .platform-stats {
+  background: rgba(255,255,255,.96);
+  box-shadow:
+    0 20px 48px rgba(17,21,45,.1),
+    inset 0 1px 0 #fff;
+}
+
+.premium-home .semester-card,
+.premium-home .subject-tile,
+.premium-home .latest-resource,
+.premium-home .feature-card {
+  will-change: transform;
+}
+
+.premium-home .subject-tile:hover {
+  border-color: #d6ddea;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(17,21,45,.08);
+  transform: translateY(-3px);
+}
+
+.premium-home .latest-resource {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.premium-home .latest-resource:hover {
+  transform: translateY(-4px);
+}
+
+.premium-home .popular-grid a {
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.premium-home .popular-grid a:hover {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.18);
+  transform: translateY(-3px);
+}
+
+.premium-home .feature-card {
+  border-color: #e3e8f1;
+  box-shadow:
+    0 10px 28px rgba(17,21,45,.045),
+    inset 0 1px 0 #fff;
+}
+
+.premium-home .feature-card:hover {
+  border-color: #d6deea;
+  box-shadow: 0 18px 38px rgba(17,21,45,.09);
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .premium-home .premium-hero {
+    min-height: 620px;
+  }
+
+  .premium-home .premium-hero .row > .col-lg-7 {
+    flex: 0 0 58%;
+    max-width: 58%;
+  }
+
+  .premium-home .premium-hero .row > .col-lg-5 {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+
+  .premium-home .hero-main {
+    padding: 64px 20px;
+  }
+
+  .premium-home .hero-main h1 {
+    font-size: clamp(44px, 6vw, 58px);
+  }
+
+  .premium-home .hero-visual {
+    display: block;
+    min-height: 430px;
+  }
+
+  .premium-home .resource-window {
+    right: 7%;
+  }
+
+  .premium-home .float-a {
+    left: 0;
+  }
+
+  .premium-home .float-b {
+    right: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .premium-home .hero-main h1 {
+    letter-spacing: -0.055em;
+  }
+
+  .premium-home .hero-search-panel {
+    height: auto;
+    min-height: 62px;
+    padding: 7px;
+  }
+
+  .premium-home .hero-search-panel input {
+    min-width: 0;
+  }
+
+  .premium-home .hero-search-panel button {
+    min-width: 96px;
+  }
+
+  .premium-home .platform-stats {
+    box-shadow: 0 14px 34px rgba(17,21,45,.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-home {
+    scroll-behavior: auto;
+  }
+
+  .premium-home *,
+  .premium-home *::before,
+  .premium-home *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
