@@ -4,17 +4,12 @@ const emptyState = document.getElementById("emptyState");
 const totalCount = document.getElementById("totalCount");
 const searchInput = document.getElementById("searchInput");
 const filters = document.getElementById("filters");
-const libraryLoginForm = document.getElementById("libraryLoginForm");
-const libraryContent = document.getElementById("libraryContent");
-const librarySemester = document.getElementById("librarySemester");
-const libraryUsername = document.getElementById("libraryUsername");
-const libraryPassword = document.getElementById("libraryPassword");
-const libraryLoginMessage = document.getElementById("libraryLoginMessage");
 const urlParams = new URLSearchParams(window.location.search);
 const initialSubject = urlParams.get("subject");
 const initialSearch = urlParams.get("search");
 const initialSemester = urlParams.get("semester");
-
+const notesLoginForm = document.getElementById("notesLoginForm");
+const subjectContent = [filters, grid, document.getElementById("emptyState")];
 const semesterCredentials = {
   "1": { username: "mcaadda", password: "mca@21" },
   "2": { username: "mcaadda", password: "mca@02" },
@@ -23,87 +18,65 @@ const semesterCredentials = {
 };
 let authenticatedSemester = null;
 
-function configureSemesterFilters(semester) {
+function updateSemesterVisibility() {
   if (!filters) return;
-
   filters.querySelectorAll(".filter-semester-group").forEach(group => {
-    group.style.display =
-      group.getAttribute("aria-label") === "Semester " + semester + " subjects" ? "" : "none";
+    group.hidden = group.dataset.semester !== authenticatedSemester;
   });
-  filters.querySelectorAll("button[data-filter]").forEach(button => {
-    if (button.closest(".filter-semester-group")) return;
-    const filter = button.dataset.filter;
-    button.style.display =
-      filter === "All" || filter === "semester-" + semester ? "" : "none";
-  });
-  const allButton = Array.from(filters.querySelectorAll("button[data-filter]"))
-    .find(button => button.dataset.filter === "All");
-  if (allButton) allButton.textContent = "All Semester " + semester;
 }
 
-function openLibrary(semester) {
-  authenticatedSemester = semester;
-  if (libraryLoginForm) libraryLoginForm.hidden = true;
-  if (libraryContent) libraryContent.hidden = false;
-  sessionStorage.setItem("mcaAuthenticatedSemester", semester);
-
-  configureSemesterFilters(semester);
-  activeFilter = "semester-" + semester;
-  if (filters) {
-    const semesterButton = Array.from(filters.querySelectorAll("button[data-filter]"))
-      .find(button => button.dataset.filter === activeFilter);
-    filters.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === semesterButton));
-  }
-  renderNotes();
+function showSubjectContent() {
+  if (notesLoginForm) notesLoginForm.hidden = true;
+  subjectContent.forEach(element => {
+    if (element) element.hidden = false;
+  });
+  updateSemesterVisibility();
 }
 
-if (libraryLoginForm) {
-  const sessionSemester = sessionStorage.getItem("mcaAuthenticatedSemester");
+const sessionSemester = sessionStorage.getItem("mcaAuthenticatedSemester");
+if (sessionSemester && semesterCredentials[sessionSemester]) {
+  authenticatedSemester = sessionSemester;
+  showSubjectContent();
+}
 
-  if (sessionSemester && semesterCredentials[sessionSemester]) {
-    openLibrary(sessionSemester);
-  } else {
-    sessionStorage.removeItem("mcaAuthenticatedSemester");
-  }
-  if (!sessionSemester && initialSemester && librarySemester && semesterCredentials[initialSemester]) {
-    librarySemester.value = initialSemester;
-  }
-
-  libraryLoginForm.addEventListener("submit", event => {
+if (notesLoginForm) {
+  notesLoginForm.addEventListener("submit", event => {
     event.preventDefault();
-    const semester = librarySemester.value;
-    const selected = semesterCredentials[semester];
+    const username = document.getElementById("notesUsername");
+    const password = document.getElementById("notesPassword");
+    const semester = document.getElementById("notesSemester");
+    const message = document.getElementById("notesLoginMessage");
 
-    if (!selected) {
-      libraryLoginMessage.textContent = "Select a semester.";
-      libraryLoginMessage.className = "library-login-message error";
-      librarySemester.focus();
+    if (!semester.checkValidity() || !username.checkValidity() || !password.checkValidity()) {
+      message.textContent = "Select a semester and enter a username and password.";
+      message.className = "login-message error";
+      (semester.checkValidity() ? (username.checkValidity() ? password : username) : semester).focus();
       return;
     }
 
-    if (!selected || libraryUsername.value.trim() !== selected.username || libraryPassword.value !== selected.password) {
-      libraryLoginMessage.textContent = "Incorrect username or password for Semester 2.";
-      libraryLoginMessage.className = "library-login-message error";
-      libraryPassword.select();
+    const credentials = semesterCredentials[semester.value];
+    if (username.value !== credentials.username || password.value !== credentials.password) {
+      message.textContent = "Incorrect username or password for this semester.";
+      message.className = "login-message error";
+      username.focus();
       return;
     }
 
-    libraryLoginMessage.textContent = "Login successful.";
-    libraryLoginMessage.className = "library-login-message success";
-    openLibrary(semester);
+    authenticatedSemester = semester.value;
+    sessionStorage.setItem("mcaAuthenticatedSemester", authenticatedSemester);
+    message.textContent = `Semester ${semester.value} access granted.`;
+    message.className = "login-message success";
+    showSubjectContent();
+    renderNotes();
   });
 }
 
-if (!authenticatedSemester && initialSemester && filters) {
-  const semesterButton = Array.from(filters.querySelectorAll("button[data-filter]"))
-    .find(button => button.dataset.filter === "semester-" + initialSemester);
-  if (semesterButton) {
-    activeFilter = semesterButton.dataset.filter;
-    filters.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === semesterButton));
-  }
+if (!authenticatedSemester && initialSemester && semesterCredentials[initialSemester]) {
+  const semesterSelect = document.getElementById("notesSemester");
+  if (semesterSelect) semesterSelect.value = initialSemester;
 }
 
-if (!authenticatedSemester && initialSubject && filters) {
+if (initialSubject && filters) {
   const subjectButton = Array.from(filters.querySelectorAll("button[data-filter]"))
     .find(button => button.dataset.filter === initialSubject);
   if (subjectButton) {
@@ -123,16 +96,14 @@ function renderNotes() {
   grid.querySelectorAll(".note-card").forEach(card => {
     const link = card.querySelector("a");
     const subject = card.dataset.subject || (link ? link.getAttribute("href").split("/")[0] : "");
+    const matchesSemester = card.dataset.semester === authenticatedSemester;
     const matchesFilter =
       activeFilter === "All" ||
-      (activeFilter.startsWith("semester-") &&
-        card.dataset.semester === activeFilter.replace("semester-", "")) ||
       (activeFilter.startsWith("papers-") &&
         card.dataset.category === "papers" &&
         card.dataset.semester === activeFilter.replace("papers-", "")) ||
       subject === activeFilter;
     const matchesSearch = card.textContent.toLowerCase().includes(query);
-    const matchesSemester = !authenticatedSemester || card.dataset.semester === authenticatedSemester;
     const visible = matchesSemester && matchesFilter && matchesSearch;
     card.style.display = visible ? "flex" : "none";
     if (visible) visibleCount++;
@@ -149,11 +120,6 @@ function renderNotes() {
 if (filters) filters.addEventListener("click", event => {
   const button = event.target.closest("button[data-filter]");
   if (!button) return;
-  const group = button.closest(".filter-semester-group");
-  if (
-    button.style.display === "none" ||
-    (group && group.style.display === "none")
-  ) return;
   activeFilter = button.dataset.filter;
   document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
   renderNotes();
