@@ -9,6 +9,7 @@ const initialSubject = urlParams.get("subject");
 const initialSearch = urlParams.get("search");
 const initialSemester = urlParams.get("semester");
 const notesLoginForm = document.getElementById("notesLoginForm");
+const backToSignIn = document.getElementById("backToSignIn");
 const subjectContent = [filters, grid, document.getElementById("emptyState")];
 const semesterCredentials = {
   "1": { username: "mcaadda", password: "mca@21" },
@@ -27,10 +28,20 @@ function updateSemesterVisibility() {
 
 function showSubjectContent() {
   if (notesLoginForm) notesLoginForm.hidden = true;
+  if (backToSignIn) backToSignIn.hidden = false;
   subjectContent.forEach(element => {
     if (element) element.hidden = false;
   });
   updateSemesterVisibility();
+  const activeButton = Array.from(filters.querySelectorAll("button[data-filter]"))
+    .find(button => button.dataset.filter === activeFilter);
+  const activeGroup = activeButton && activeButton.closest(".filter-semester-group");
+  if (activeGroup && activeGroup.dataset.semester !== authenticatedSemester) {
+    activeFilter = "All";
+  }
+  filters.querySelectorAll(".filter").forEach(button => {
+    button.classList.toggle("active", button.dataset.filter === activeFilter);
+  });
 }
 
 const sessionSemester = sessionStorage.getItem("mcaAuthenticatedSemester");
@@ -55,7 +66,7 @@ if (notesLoginForm) {
     }
 
     const credentials = semesterCredentials[semester.value];
-    if (username.value !== credentials.username || password.value !== credentials.password) {
+    if (!credentials || username.value !== credentials.username || password.value !== credentials.password) {
       message.textContent = "Incorrect username or password for this semester.";
       message.className = "login-message error";
       username.focus();
@@ -68,6 +79,30 @@ if (notesLoginForm) {
     message.className = "login-message success";
     showSubjectContent();
     renderNotes();
+  });
+}
+
+if (backToSignIn) {
+  backToSignIn.addEventListener("click", () => {
+    authenticatedSemester = null;
+    sessionStorage.removeItem("mcaAuthenticatedSemester");
+    activeFilter = "All";
+    if (notesLoginForm) notesLoginForm.hidden = false;
+    if (backToSignIn) backToSignIn.hidden = true;
+    subjectContent.forEach(element => {
+      if (element) element.hidden = true;
+    });
+    const username = document.getElementById("notesUsername");
+    const password = document.getElementById("notesPassword");
+    const semester = document.getElementById("notesSemester");
+    const message = document.getElementById("notesLoginMessage");
+    if (username) username.value = "";
+    if (password) password.value = "";
+    if (semester) semester.value = "";
+    if (message) {
+      message.textContent = "";
+      message.className = "login-message";
+    }
   });
 }
 
