@@ -280,8 +280,16 @@
       <div class="modal-content premium-modal">
         <div class="modal-header"><div><p>STUDENT ACCESS</p><h2 id="loginModalLabel">Welcome back</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
         <form class="modal-body" id="studentLoginForm">
-          <label for="studentEmail">Email address</label>
-          <input id="studentEmail" name="email" type="email" autocomplete="email" required placeholder="student@college.edu">
+          <label for="studentSemester">Semester</label>
+          <select id="studentSemester" name="semester" required>
+            <option value="">Select semester</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+          </select>
+          <label for="studentUsername">Username</label>
+          <input id="studentUsername" name="username" type="text" autocomplete="username" required placeholder="Enter username">
           <label for="studentPassword">Password</label>
           <input id="studentPassword" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Enter password">
           <p class="login-message" id="loginMessage" role="status" aria-live="polite"></p>
@@ -302,19 +310,36 @@
 
     document.getElementById("studentLoginForm").addEventListener("submit", function (event) {
       event.preventDefault();
-      const email = document.getElementById("studentEmail");
+      const semester = document.getElementById("studentSemester");
+      const username = document.getElementById("studentUsername");
       const password = document.getElementById("studentPassword");
       const message = document.getElementById("loginMessage");
 
-      if (!email.checkValidity() || !password.checkValidity()) {
-        message.textContent = "Enter a valid email and a password with at least 6 characters.";
+      if (!semester.checkValidity() || !username.checkValidity() || !password.checkValidity()) {
+        message.textContent = "Select a semester and enter a valid username and password.";
         message.className = "login-message error";
-        (email.checkValidity() ? password : email).focus();
+        (!semester.value ? semester : (!username.value ? username : password)).focus();
         return;
       }
 
-      message.textContent = "Login details are ready. Backend authentication can be connected next.";
+      const credentials = {
+        "1": { username: "mcaadda", password: "mca@21" },
+        "2": { username: "mcaadda", password: "mca@02" },
+        "3": { username: "mcaadda", password: "mca@13" },
+        "4": { username: "mcaadda", password: "mca@42" }
+      };
+      const selected = credentials[semester.value];
+      if (!selected || username.value.trim() !== selected.username || password.value !== selected.password) {
+        message.textContent = "Incorrect username or password for this semester.";
+        message.className = "login-message error";
+        password.select();
+        return;
+      }
+
+      sessionStorage.setItem("mcaAuthenticatedSemester", semester.value);
+      message.textContent = "Login successful.";
       message.className = "login-message success";
+      window.location.href = "library.html?semester=" + encodeURIComponent(semester.value);
     });
   </script>
 </body>

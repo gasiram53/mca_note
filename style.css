@@ -394,6 +394,65 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(22, 184, 200, 0.13);
 }
 
+.library-login {
+  max-width: 520px;
+  margin: 32px auto;
+  display: grid;
+  gap: 8px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.library-login h2 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: 24px;
+}
+
+.library-login label {
+  color: #4e5a70;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.library-login input,
+.library-login select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #dde4ee;
+  border-radius: 10px;
+  padding: 0 13px;
+  background: #fff;
+  outline: 0;
+}
+
+.library-login-submit {
+  height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #263b72, #6457ac);
+  color: #fff;
+  font-weight: 800;
+}
+
+.library-login-message {
+  min-height: 18px;
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.library-login-message.error {
+  color: #b44d58;
+}
+
+.library-login-message.success {
+  color: #397d67;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -3133,16 +3192,19 @@ footer {
   font-weight: 800;
 }
 
-.premium-modal input {
+.premium-modal input,
+.premium-modal select {
   height: 48px;
   border: 1px solid #dde4ee;
   border-radius: 10px;
   padding: 0 13px;
   outline: 0;
   font-size: 12px;
+  background: #fff;
 }
 
-.premium-modal input:focus {
+.premium-modal input:focus,
+.premium-modal select:focus {
   border-color: #8174bd;
   box-shadow: 0 0 0 3px rgba(117,89,183,.1);
 }

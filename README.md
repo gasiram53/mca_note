@@ -16,7 +16,7 @@ Open `index.html` in a modern browser, or open the project folder in VS Code and
 
 ## Current limitations
 
-This is a frontend-only site. It does not upload or share files between users, and it has no backend or authentication. The Login form is a UI demo only; it does not sign users in or store credentials. PDF resources are files in the project and are added to the library by updating `library.html`.
+This is a frontend-only site. It does not upload or share files between users, and it has no server-side authentication. The Login form validates static semester-wise demo credentials in the browser and limits the library view to the selected semester. This is not secure server-side authentication; project PDFs can still be opened directly. PDF resources are files in the project and are added to the library by updating `library.html`.
 
 ## Main files
 
